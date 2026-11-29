@@ -20,8 +20,18 @@ def main():
         print(f"File size: {OUTPUT_FILE.stat().st_size:,} bytes")
         return
 
-    print("Downloading the official UCI Online Retail archive...")
-    urlretrieve(URL, ARCHIVE_FILE)
+    if not ARCHIVE_FILE.exists():
+        print("Downloading the official UCI Online Retail archive...")
+        try:
+            urlretrieve(URL, ARCHIVE_FILE)
+        except Exception as error:
+            print("\nAutomatic download failed.")
+            print("Download the archive in your browser from:")
+            print("https://archive.ics.uci.edu/dataset/352/online+retail")
+            print(f"Save it as: {ARCHIVE_FILE}")
+            raise error
+    else:
+        print(f"Using the archive already downloaded: {ARCHIVE_FILE}")
 
     with ZipFile(ARCHIVE_FILE) as archive:
         candidates = [
@@ -31,7 +41,6 @@ def main():
         if not candidates:
             raise FileNotFoundError("No .xlsx workbook found in the UCI archive.")
 
-        # Extract only the original Excel workbook.
         member = candidates[0]
         with archive.open(member) as source, OUTPUT_FILE.open("wb") as target:
             shutil.copyfileobj(source, target)
