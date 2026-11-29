@@ -2,10 +2,10 @@
 __pycache__/
 .ipynb_checkpoints/
 .DS_Store
-data/raw/*
-!data/raw/.gitkeep
-data/processed/*
-!data/processed/.gitkeep
-reports/figures/*
-!reports/figures/.gitkeep
+**/data/raw/*
+!**/data/raw/.gitkeep
+**/data/processed/*
+!**/data/processed/.gitkeep
+**/reports/figures/*
+!**/reports/figures/.gitkeep
 *.log
